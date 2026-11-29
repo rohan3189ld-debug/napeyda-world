@@ -1,0 +1,76 @@
+/* Typography. Vazirmatn (Regular 400 / Bold 700 / ExtraBold 800) for Persian, Nastaliq only for names and art,
+   Cinzel for historical English headings, Manrope for English text. Each face tries a local install, then the file in
+   /fonts; Bold and ExtraBold finally fall back to the bundled Vazir-Bold.ttf. No face is ever faked from another weight
+   except that last-resort fallback (see README). */
+@font-face { font-family: Vazirmatn; font-weight: 400; font-display: swap; src: local('Vazirmatn Regular'), local('Vazirmatn'), url('./fonts/Vazirmatn-Regular.woff2') format('woff2'); }
+@font-face { font-family: Vazirmatn; font-weight: 700; font-display: swap; src: local('Vazirmatn Bold'), url('./fonts/Vazirmatn-Bold.woff2') format('woff2'), url('./fonts/Vazir-Bold.ttf') format('truetype'); }
+@font-face { font-family: Vazirmatn; font-weight: 800; font-display: swap; src: local('Vazirmatn ExtraBold'), url('./fonts/Vazirmatn-ExtraBold.woff2') format('woff2'), url('./fonts/Vazir-Bold.ttf') format('truetype'); }
+@font-face { font-family: Vazir; src: url('./fonts/Vazir-Bold.ttf'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Nastaliq; src: url('./fonts/jameel-noori-kasheeda.ttf'); font-display: swap; }
+@font-face { font-family: Cinzel; font-weight: 600 700; font-display: swap; src: local('Cinzel'), url('./fonts/Cinzel-Variable.woff2') format('woff2'); }
+@font-face { font-family: Manrope; font-weight: 400 800; font-display: swap; src: local('Manrope'), url('./fonts/Manrope-Variable.woff2') format('woff2'); }
+:root { --stone: #eadcc0; --gold: #c9a45c; --earth: #2b2118; --turq: #2f9c95; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--earth); color: var(--stone); font-family: Vazirmatn, Vazir, Tahoma, 'Segoe UI', sans-serif; font-weight: 400; line-height: 1.7; }
+main { max-width: 900px; margin: auto; padding: 16px; }
+header { display: flex; gap: 16px; align-items: center; }
+header img { width: 88px; height: auto; background: #000; border-radius: 8px; }
+h1 { margin: 0; color: var(--gold); font-size: 1.5rem; font-weight: 800; } h2 { font-size: 1rem; font-weight: 700; }
+[lang='en'], .en { font-family: Manrope, system-ui, sans-serif; direction: ltr; unicode-bidi: isolate; }
+.en { font-family: Cinzel, Georgia, serif; font-weight: 700; letter-spacing: .08em; }
+bdi[dir='ltr'], a[dir='ltr'] { unicode-bidi: isolate; font-family: Manrope, Vazirmatn, sans-serif; }
+header p { margin: 0; }
+small { display: block; opacity: .7; font-size: .75rem; }
+button, input { font: inherit; color: inherit; }
+button { background: #4a3a28; border: 1px solid var(--gold); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--turq); }
+input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--gold); background: #1b140e; }
+ul { list-style: none; padding: 0; margin: 4px 0; }
+li button { width: 100%; display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.notice { border: 1px solid var(--gold); border-radius: 8px; padding: 10px; margin: 8px 0; }
+.map { display: block; width: min(100%, 210px); height: auto; margin: 12px auto; }
+.path { stroke: var(--turq); stroke-width: 2; fill: none; }
+.hall { fill: #3b2e20; stroke: #6d5636; cursor: pointer; } .hall.on { stroke: var(--gold); stroke-width: 1; }
+.dot { fill: #7c6746; pointer-events: none; } .dot.taken { fill: var(--stone); }
+.mark { fill: none; stroke: #4fe0d6; stroke-width: 1; pointer-events: none; }
+nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+nav button[aria-pressed="true"] { background: var(--gold); color: var(--earth); }
+.plaques { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.plaque { display: flex; flex-direction: column; align-items: center; color: var(--earth);
+  background: linear-gradient(#f0e3c8, #cdb690); border: 3px double #8a6a35; border-radius: 40px 40px 6px 6px; }
+.plaque.found { outline: 4px solid var(--turq); }
+.plaque bdi { font-size: .8rem; overflow-wrap: anywhere; }
+.nastaliq { font-family: Nastaliq, serif; font-weight: 400; line-height: 2.2; font-size: 1.35rem; }
+.empty { opacity: .65; }
+dialog { text-align: center; background: var(--earth); color: var(--stone); border: 3px double var(--gold); border-radius: 16px; width: min(92vw, 360px); }
+dialog::backdrop { background: #000a; }
+dialog h2 { font-size: 2rem; margin: 0; color: var(--gold); }
+dialog a { color: #7fd9d2; display: block; }
+dialog button { margin: 4px; }
+.number { font-size: 2.4rem; user-select: all; }
+.enter { width: 100%; margin-bottom: 8px; }
+.world { position: fixed; inset: 0; }
+.world canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.world .top { position: absolute; top: 10px; inset-inline: 10px; display: flex; justify-content: space-between; }
+.world select { font: inherit; background: #2b2118; color: inherit; border-radius: 8px; }
+.world .help { position: absolute; top: 56px; inset-inline: 10px; margin: 0; font-size: .75rem; text-align: center; text-shadow: 0 1px 3px #000; pointer-events: none; }
+.world .actions { position: absolute; bottom: 24px; right: 16px; display: flex; gap: 8px; user-select: none; touch-action: none; }
+.world .notice { position: absolute; top: 40%; inset-inline: 16px; background: #2b2118; }
+.world .help { animation: fade 1s 8s forwards; }
+@keyframes fade { to { opacity: 0; visibility: hidden; } }
+
+.world .top { flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
+.world .top.second { top: 54px; }
+.world .help { top: 104px; }
+.world button[aria-pressed='true'] { background: var(--gold); color: var(--earth); }
+.world .top button, .world .top select { padding: 6px 10px; font-size: .85rem; }
+.poi { position: absolute; inset-inline: 12px; bottom: 84px; max-width: 460px; margin-inline: auto; background: #1b140ee8; color: var(--stone);
+  border: 2px solid var(--gold); border-radius: 14px; padding: 12px 16px 14px; backdrop-filter: blur(6px); max-height: 46vh; overflow: auto; }
+.poi h2 { margin: 0 0 4px; font-size: 1.15rem; color: var(--gold); font-weight: 800; }
+.poi p { margin: 4px 0; font-size: .92rem; }
+.poi .x { position: absolute; top: 6px; inset-inline-start: 8px; padding: 0 10px; font-size: 1.3rem; line-height: 1.4; }
+.poi.brand { border-color: #4fe0d6; box-shadow: 0 0 24px #4fe0d655; text-align: center; }
+.poi-logo { width: 92px; height: auto; background: #000; border-radius: 10px; padding: 4px; }
+.poi .en { font-size: 1rem; color: #7fd9d2; margin: 0; }
+.poi .tag { font-weight: 700; color: var(--gold); }
+@media (max-width: 520px) { .poi { bottom: 74px; max-height: 40vh; } .world .top.second { top: 92px; } .world .help { top: 142px; } }

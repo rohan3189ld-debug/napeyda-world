@@ -1,0 +1,14 @@
+{
+  "name": "napida-world",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && npx --yes serve dist",
+    "test": "node --experimental-strip-types --test tests/members.test.ts tests/world.test.ts tests/stage4.test.ts",
+    "test:e2e": "npm run build && node tests/e2e/browser.mjs"
+  },
+  "dependencies": { "react": "19.2.8", "react-dom": "19.2.8" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
